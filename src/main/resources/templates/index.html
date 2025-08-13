@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="ISO-8859-1" />
+	<meta name="viewport"
+		content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0" />
+	<title>Login - JWT Token</title>
+	<link th:href="@{/login/login.css}" rel="stylesheet">
+	<!--<link href="./login.css" rel="stylesheet">-->
+	<script th:src="@{login/login.js}"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+	<div class="container">
+		<div class="login-box">
+			<h2>Log in</h2>
+			<div class="logo">
+				<img src="https://cdn.visily.ai/app/production/1754627980390/static/Logo-8aacf9cc.svg" />
+			</div>
+			<div class="loginForm">
+				<form action="auth" method="POST" id="loginForm">
+					<input type="hidden" id="redirect_url" th:value="${redirectUrl}" />
+					<div class="input-container">
+						<i class="fa fa-envelope"></i>
+						<input type="email" placeholder="Email" id="username" name="username">
+					</div>
+					<div class="input-container">
+						<i class="fa fa-lock"></i>
+						<input type="password" placeholder="Password" id="password" name="password">
+					</div>
+					<div class="btnSubmit">
+						<button type="submit" class="material-button primary" id="loginButton">
+							Log in
+						</button>
+					</div>
+					<div class="form-group row justify-center">
+						<p>Trouble logging in? <a href="">Try magic link </a> or <a href="">rest password</a></p>
+						<p>Version &nbsp;:&nbsp; <strong th:text="${version}"></strong></p>
+						<p>Copyright&nbsp;&copy; <span th:text="2025"></span> R Pvt. Ltd.</p>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
